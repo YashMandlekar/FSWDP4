@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Weather App</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:linear-gradient(135deg,#74b9ff,#a29bfe);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+margin:0;
+}
+
+.container{
+background:white;
+padding:25px;
+border-radius:10px;
+text-align:center;
+width:300px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+h2{
+color:#333;
+}
+
+input{
+padding:8px;
+width:65%;
+}
+
+button{
+padding:8px;
+background:#0984e3;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+#weather{
+margin-top:15px;
+font-size:18px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Weather App</h2>
+
+<input type="text" id="city" placeholder="Enter city">
+<button onclick="getWeather()">Search</button>
+
+<div id="weather"></div>
+
+</div>
+
+<script>
+
+function getWeather(){
+
+var city=document.getElementById("city").value;
+
+if(city==""){
+document.getElementById("weather").innerHTML="Enter city name";
+return;
+}
+
+var url="https://api.openweathermap.org/data/2.5/weather?q="+city+"&units=metric&appid=1b04a43aa1bf6cdd67dd6a50ebf821cc";
+
+fetch(url)
+.then(response=>response.json())
+.then(data=>{
+
+if(data.cod!=200){
+document.getElementById("weather").innerHTML="City not found";
+return;
+}
+
+var temp=data.main.temp;
+var weather=data.weather[0].main;
+var humidity=data.main.humidity;
+
+document.getElementById("weather").innerHTML=
+"Temperature: "+temp+"°C <br>"+
+"Weather: "+weather+" <br>"+
+"Humidity: "+humidity+"%";
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
